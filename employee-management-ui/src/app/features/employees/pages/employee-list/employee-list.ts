@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { EmployeeService } from './../../services/employee-service';
+import { Component, inject } from '@angular/core';
 
 @Component({
   selector: 'app-employee-list',
@@ -6,4 +7,8 @@ import { Component } from '@angular/core';
   templateUrl: './employee-list.html',
   styleUrl: './employee-list.css',
 })
-export class EmployeeList {}
+export class EmployeeList {
+  private readonly employeeService = inject(EmployeeService);
+
+  readonly employees = this.employeeService.employees;
+}

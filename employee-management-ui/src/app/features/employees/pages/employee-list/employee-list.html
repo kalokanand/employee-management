@@ -1,1 +1,26 @@
-<p>employee-list works!</p>
+<h3>Employees</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Department</th>
+      <th>Salary</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (employee of employees(); track employee.id) {
+      <tr>
+        <td>{{ employee.name }}</td>
+        <td>{{ employee.email }}</td>
+        <td>{{ employee.department.name }}</td>
+        <td>{{ employee.salary }}</td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="4">No employees found</td>
+      </tr>
+    }
+  </tbody>
+</table>
