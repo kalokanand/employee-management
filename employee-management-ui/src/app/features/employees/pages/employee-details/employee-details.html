@@ -1,0 +1,10 @@
+@if (employee(); as employee) {
+  <h3>{{ employee.name }}</h3>
+  <p>Email: {{ employee.email }}</p>
+  <p>Position: {{ employee.position }}</p>
+  <p>Department: {{ employee.department.name }}</p>
+  <p>Salary: {{ employee.salary }}</p>
+  <p>Status: {{ employee.status }}</p>
+} @else {
+  <p>Employee Not Found</p>
+}

@@ -12,6 +12,13 @@ export const routes: Routes = [
       import('./features/employees/pages/employee-list/employee-list').then((m) => m.EmployeeList),
   },
   {
+    path: 'employees/:id',
+    loadComponent: () =>
+      import('./features/employees/pages/employee-details/employee-details').then(
+        (m) => m.EmployeeDetails,
+      ),
+  },
+  {
     path: '',
     redirectTo: 'dashboard',
     pathMatch: 'full',

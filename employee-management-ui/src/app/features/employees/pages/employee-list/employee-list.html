@@ -12,7 +12,9 @@
   <tbody>
     @for (employee of employees(); track employee.id) {
       <tr>
-        <td>{{ employee.name }}</td>
+        <td>
+          <a [routerLink]="['/employees', employee.id]">{{ employee.name }}</a>
+        </td>
         <td>{{ employee.email }}</td>
         <td>{{ employee.department.name }}</td>
         <td>{{ employee.salary }}</td>
