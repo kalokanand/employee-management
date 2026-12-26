@@ -1,6 +1,7 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { Department, Employee } from '../models/employee.model';
 import { HttpClient } from '@angular/common/http';
+import { map, tap } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -99,6 +100,8 @@ export class EmployeeService {
 
   // readonly employees = this.employeeData.asReadonly();
 
+  private readonly apiUrl = 'http://localhost:3000';
+
   private readonly http = inject(HttpClient);
   // NEW: employees come from HTTP
   private readonly employeeData = signal<Employee[]>([]);
@@ -113,24 +116,30 @@ export class EmployeeService {
   }
 
   loadEmployees(): void {
-    this.http.get<Employee[]>('/employees.json').subscribe({
+    this.http.get<Employee[]>(`${this.apiUrl}/employees`).subscribe({
       next: (data) => this.employeeData.set(data),
       error: () => console.log('Could not load employees'),
     });
   }
 
   loadDepartments(): void {
-    this.http.get<Department[]>('/departments.json').subscribe({
+    this.http.get<Department[]>(`${this.apiUrl}/departments`).subscribe({
       next: (data) => this.departmentData.set(data),
       error: () => console.log('Could not load departments'),
     });
   }
 
-  addEmployee(employee: Omit<Employee, 'id'>): void {
-    this.employeeData.update((list) => [...list, { id: Date.now(), ...employee }]);
+  searchEmployees(text: string) {
+    return this.http.get<Employee[]>(`${this.apiUrl}/employees`, { params: { name_like: text } });
   }
 
-  deleteEmployee(id: number): void {
-    this.employeeData.update((list) => list.filter((e) => e.id !== id));
+  addEmployee(employee: Omit<Employee, 'id'>) {
+    return this.http
+      .post<Employee>(`${this.apiUrl}/employees`, employee)
+      .pipe(tap(() => this.loadEmployees()));
+  }
+
+  deleteEmployee(id: number) {
+    return this.http.delete(`${this.apiUrl}/employees/${id}`).pipe(tap(() => this.loadEmployees()));
   }
 }

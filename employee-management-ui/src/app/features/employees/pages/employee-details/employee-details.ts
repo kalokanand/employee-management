@@ -20,7 +20,9 @@ export class EmployeeDetails {
 
   onDelete(id: number): void {
     if (!confirm('Delete this employee?')) return; // 1. ask
-    this.employeeService.deleteEmployee(id); // 2. delete
-    this.router.navigate(['/employees']); // 3. go to the list
+
+    this.employeeService
+      .deleteEmployee(id) // 2. delete
+      .subscribe(() => this.router.navigate(['/employees'])); // 3. then go to the list
   }
 }

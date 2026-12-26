@@ -32,7 +32,8 @@ export class EmployeeForm {
       this.form.markAllAsTouched();
       return;
     }
-    this.employeeService.addEmployee(this.form.getRawValue() as Employee);
-    this.router.navigate(['/employees']);
+    this.employeeService
+      .addEmployee(this.form.getRawValue() as Employee)
+      .subscribe(() => this.router.navigate(['/employees']));
   }
 }
