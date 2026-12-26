@@ -12,6 +12,11 @@ export const routes: Routes = [
       import('./features/employees/pages/employee-list/employee-list').then((m) => m.EmployeeList),
   },
   {
+    path: 'employees/add',
+    loadComponent: () =>
+      import('./features/employees/pages/employee-form/employee-form').then((m) => m.EmployeeForm),
+  },
+  {
     path: 'employees/:id',
     loadComponent: () =>
       import('./features/employees/pages/employee-details/employee-details').then(

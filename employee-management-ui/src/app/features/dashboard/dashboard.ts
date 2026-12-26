@@ -16,4 +16,17 @@ export class Dashboard {
     () =>
       this.employeeService.employees().filter((employee) => employee.status === 'ACTIVE').length,
   );
+
+  readonly totalITEmployees = computed(
+    () =>
+      this.employeeService.employees().filter((employee) => employee.department.name === 'IT')
+        .length,
+  );
+
+  readonly averageSalary = computed(() =>
+    this.employeeService.employees().length
+      ? this.employeeService.employees().reduce((sum, employee) => sum + employee.salary, 0) /
+        this.employeeService.employees().length
+      : 0,
+  );
 }
