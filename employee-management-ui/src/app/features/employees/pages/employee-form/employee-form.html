@@ -1,1 +1,26 @@
-<p>employee-form works!</p>
+<h3>Add employee</h3>
+
+<form [formGroup]="form" (ngSubmit)="onSave()">
+  <p>Name <input formControlName="name" /></p>
+  <p>Email <input formControlName="email" /></p>
+  <p>Position <input formControlName="position" /></p>
+  <p>Salary <input type="number" formControlName="salary" /></p>
+  <p>Joining date <input type="date" formControlName="joiningDate" /></p>
+  <p>
+    Department
+    <select formControlName="department">
+      <option [ngValue]="null">Select a department</option>
+      @for (department of departments(); track department.id) {
+        <option [ngValue]="department">{{ department.name }}</option>
+      }
+    </select>
+  </p>
+  <p>
+    Status
+    <select formControlName="status">
+      <option value="ACTIVE">Active</option>
+      <option value="INACTIVE">Inactive</option>
+    </select>
+  </p>
+  <button type="submit">Save</button>
+</form>
