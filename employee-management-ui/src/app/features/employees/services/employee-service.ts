@@ -89,4 +89,8 @@ export class EmployeeService {
   ]);
 
   readonly employees = this.employeeData.asReadonly();
+
+  deleteEmployee(id: number): void {
+    this.employeeData.update((list) => list.filter((e) => e.id !== id));
+  }
 }

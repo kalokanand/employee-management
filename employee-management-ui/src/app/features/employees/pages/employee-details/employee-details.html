@@ -5,6 +5,7 @@
   <p>Department: {{ employee.department.name }}</p>
   <p>Salary: {{ employee.salary }}</p>
   <p>Status: {{ employee.status }}</p>
+  <button (click)="onDelete(employee.id)">Delete</button>
 } @else {
   <p>Employee Not Found</p>
 }
